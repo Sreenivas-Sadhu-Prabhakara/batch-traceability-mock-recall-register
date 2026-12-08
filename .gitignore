@@ -1,0 +1,17 @@
+# the built binary
+/batch-traceability-mock-recall-register
+/batch-traceability-mock-recall-register.exe
+
+# the register — your lots, batches and customers, never commit them
+*-data.json
+*-data.json.tmp-*
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+
+# local scratch (builds, test data, browser checks)
+.tmp/

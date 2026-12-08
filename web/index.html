@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Batch Traceability &amp; Mock-Recall Register · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Batch Traceability <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Food processing · India and the Philippines</p>
+    <h1>Batch traceability and mock-recall register</h1>
+    <p class="lede">Record which supplier lots went into which production batch, and which batches went to which customer. Then trace any code one step back and one step forward in one click, and run a timed mock recall that ends in a report an auditor can read.</p>
+    <div class="who">
+      <span class="pill">Packaged food, dairy, spices, snacks, catering</span>
+      <span class="pill reg">FSS Act 2006 s. 28 · FSS (Food Recall Procedure) Regs 2017 · RA 10611 · CAC/GL 60-2006</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="trace" aria-pressed="true">Trace a code</button>
+    <button type="button" data-tab="lots" aria-pressed="false">Supplier lots in</button>
+    <button type="button" data-tab="batches" aria-pressed="false">Production batches</button>
+    <button type="button" data-tab="dispatches" aria-pressed="false">Dispatches out</button>
+    <button type="button" data-tab="drill" aria-pressed="false">Mock recall</button>
+    <button type="button" data-tab="data" aria-pressed="false">Data &amp; settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <datalist id="codes-all"></datalist>
+  <datalist id="codes-inputs"></datalist>
+  <datalist id="codes-batches"></datalist>
+
+  <!-- ───────── trace ───────── -->
+  <section class="card panel" id="panel-trace">
+    <h2>Trace any lot, batch or dispatch</h2>
+    <p class="hint">Type or pick a code. The trace goes up to every supplier lot that went in, and down through every batch it went into to every customer who received any of it.</p>
+    <form id="trace-form" class="inline-form">
+      <div class="field grow">
+        <label for="trace-code">Code</label>
+        <input type="text" id="trace-code" list="codes-all" autocomplete="off" spellcheck="false" required>
+      </div>
+      <button class="btn primary" type="submit">Trace</button>
+    </form>
+    <div id="trace-out"></div>
+    <div id="dash"></div>
+  </section>
+
+  <!-- ───────── lots ───────── -->
+  <section class="card panel" id="panel-lots" hidden>
+    <h2>Supplier lots received</h2>
+    <p class="hint">One row per consignment, under the lot code you write on it at receiving. The supplier and their own lot number are your step back. Quantities are whole numbers in a unit you choose — record 2.5 kg as 2500 g if you need the precision. Saving with an existing code edits that lot.</p>
+    <form id="lot-form" class="recform">
+      <div class="row3">
+        <div class="field"><label for="lot-code">Your lot code</label><input type="text" id="lot-code" name="code" required spellcheck="false"></div>
+        <div class="field"><label for="lot-material">Material</label><input type="text" id="lot-material" name="material" required></div>
+        <div class="field"><label for="lot-supplier">Supplier</label><input type="text" id="lot-supplier" name="supplier" required></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="lot-supplierlot">Supplier's lot / batch no.</label><input type="text" id="lot-supplierlot" name="supplierLot" spellcheck="false"></div>
+        <div class="field"><label for="lot-received">Received on</label><input type="date" id="lot-received" name="receivedOn" required></div>
+        <div class="field"><label for="lot-useby">Use by <span class="hint">optional</span></label><input type="date" id="lot-useby" name="useBy"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="lot-qty">Quantity received</label><input type="number" id="lot-qty" name="qty" min="1" step="1" required></div>
+        <div class="field"><label for="lot-unit">Unit</label><input type="text" id="lot-unit" name="unit" placeholder="kg" required></div>
+        <div class="field"><label for="lot-note">Note <span class="hint">optional</span></label><input type="text" id="lot-note" name="note"></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save lot</button><button class="btn ghost" type="reset">Clear</button></div>
+    </form>
+    <h3 class="sub">On the register</h3>
+    <div class="tablewrap"><table class="breakdown board" id="lots-table"></table></div>
+  </section>
+
+  <!-- ───────── batches ───────── -->
+  <section class="card panel" id="panel-batches" hidden>
+    <h2>Production batches</h2>
+    <p class="hint">Each batch lists what went into it: supplier lots, and other batches such as a premix or a base. Input quantities are in the unit that lot or batch was recorded in. Saving with an existing code edits that batch.</p>
+    <form id="batch-form" class="recform">
+      <div class="row3">
+        <div class="field"><label for="batch-code">Batch code</label><input type="text" id="batch-code" name="code" required spellcheck="false"></div>
+        <div class="field"><label for="batch-product">Product</label><input type="text" id="batch-product" name="product" required></div>
+        <div class="field"><label for="batch-made">Made on</label><input type="date" id="batch-made" name="madeOn" required></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="batch-qty">Quantity made</label><input type="number" id="batch-qty" name="qty" min="1" step="1" required></div>
+        <div class="field"><label for="batch-unit">Unit</label><input type="text" id="batch-unit" name="unit" placeholder="packs" required></div>
+        <div class="field"><label for="batch-bb">Best before <span class="hint">optional</span></label><input type="date" id="batch-bb" name="bestBefore"></div>
+      </div>
+      <div class="field"><label for="batch-note">Note <span class="hint">optional</span></label><input type="text" id="batch-note" name="note"></div>
+      <fieldset class="lines">
+        <legend>Inputs <span class="hint">lot or batch code, and how much was used</span></legend>
+        <div id="batch-inputs"></div>
+        <button class="btn ghost small" type="button" id="batch-add-input">Add input</button>
+      </fieldset>
+      <div class="btnrow"><button class="btn primary" type="submit">Save batch</button><button class="btn ghost" type="reset">Clear</button></div>
+    </form>
+    <h3 class="sub">On the register</h3>
+    <div class="tablewrap"><table class="breakdown board" id="batches-table"></table></div>
+  </section>
+
+  <!-- ───────── dispatches ───────── -->
+  <section class="card panel" id="panel-dispatches" hidden>
+    <h2>Dispatches out</h2>
+    <p class="hint">One row per invoice, delivery challan or delivery receipt. The customer and a way to reach them are your step forward — in a recall, this is the calling list.</p>
+    <form id="dispatch-form" class="recform">
+      <div class="row3">
+        <div class="field"><label for="dispatch-code">Invoice / DC / DR no.</label><input type="text" id="dispatch-code" name="code" required spellcheck="false"></div>
+        <div class="field"><label for="dispatch-customer">Customer</label><input type="text" id="dispatch-customer" name="customer" required></div>
+        <div class="field"><label for="dispatch-contact">Contact <span class="hint">phone or address</span></label><input type="text" id="dispatch-contact" name="contact"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="dispatch-date">Dispatched on</label><input type="date" id="dispatch-date" name="date" required></div>
+        <div class="field"><label for="dispatch-note">Note <span class="hint">optional</span></label><input type="text" id="dispatch-note" name="note"></div>
+      </div>
+      <fieldset class="lines">
+        <legend>Batches on this dispatch <span class="hint">batch code and quantity, in the batch's unit</span></legend>
+        <div id="dispatch-lines"></div>
+        <button class="btn ghost small" type="button" id="dispatch-add-line">Add batch</button>
+      </fieldset>
+      <div class="btnrow"><button class="btn primary" type="submit">Save dispatch</button><button class="btn ghost" type="reset">Clear</button></div>
+    </form>
+    <h3 class="sub">On the register</h3>
+    <div class="tablewrap"><table class="breakdown board" id="dispatches-table"></table></div>
+  </section>
+
+  <!-- ───────── drill ───────── -->
+  <section class="card panel" id="panel-drill" hidden>
+    <h2>Mock recall drill</h2>
+    <div id="drill-due"></div>
+    <div id="drill-start-box">
+      <p class="hint">Pick the supplier lot or batch you are pretending is contaminated. The clock starts when you press Start. The scope — every batch downstream and every customer who received any of it — is traced and frozen at that moment. Then account for each quantity as you confirm it: held or returned by the customer, or counted in your store. Close the drill when you are done; the report is then final.</p>
+      <form id="drill-form">
+        <div class="row2">
+          <div class="field"><label for="drill-target">Lot or batch under suspicion</label><input type="text" id="drill-target" list="codes-inputs" required spellcheck="false" autocomplete="off"></div>
+          <div class="field"><label for="drill-scenario">Scenario <span class="hint">optional — e.g. "supplier reports aflatoxin in lot"</span></label><input type="text" id="drill-scenario"></div>
+        </div>
+        <div class="btnrow"><button class="btn primary" type="submit">Start the clock</button></div>
+      </form>
+    </div>
+    <div id="drill-live"></div>
+    <h3 class="sub">Drill reports</h3>
+    <div id="drill-history"></div>
+  </section>
+
+  <!-- ───────── data ───────── -->
+  <section class="card panel" id="panel-data" hidden>
+    <h2>Data &amp; settings</h2>
+    <form id="settings-form">
+      <div class="field"><label for="set-business">Business name <span class="hint">printed on reports</span></label><input type="text" id="set-business" maxlength="200"></div>
+      <div class="row3">
+        <div class="field"><label for="set-minutes">Drill time target, minutes <span class="hint">your own target — check current rules and your certification scheme</span></label><input type="number" id="set-minutes" min="1" step="1" required></div>
+        <div class="field"><label for="set-percent">Accounted-for target, % <span class="hint">per lot and batch</span></label><input type="number" id="set-percent" min="1" max="100" step="1" required></div>
+        <div class="field"><label for="set-every">Run a drill every, days <span class="hint">your own interval — check current rules</span></label><input type="number" id="set-every" min="1" step="1" required></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save settings</button></div>
+    </form>
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">Everything is in one JSON file on this machine. Back it up by copying it. Nothing is sent anywhere.</p>
+    <pre id="data-file-full"></pre>
+    <div id="example-box" hidden>
+      <h3 class="sub">Try it with an example</h3>
+      <p class="hint">Loads a small fictional snack unit — four supplier lots, a masala premix, three finished batches and three dispatches — into this empty register. It only loads when the register is empty, so it never mixes with real records; delete the records (dispatches first) before you start your own.</p>
+      <div class="btnrow"><button class="btn ghost" type="button" id="load-example">Load the worked example</button></div>
+    </div>
+  </section>
+
+  <p class="note">This is a record-keeping and drill aid. It knows only what you record: a lot not written down at receiving, or a dispatch not entered, is a gap no trace can cross. It is not legal advice and it notifies no authority. In a real recall, follow your written recall plan and the instructions of the Food Authority (India) or the FDA (Philippines).</p>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>Local only — no data leaves this machine</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

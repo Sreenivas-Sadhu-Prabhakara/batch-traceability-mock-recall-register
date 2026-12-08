@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Batch Traceability &amp; Mock-Recall Register · Open MSME</title>
+<meta name="description" content="A free, single-binary register of supplier lots, production batches and dispatches for small food businesses in India and the Philippines. Trace any code up to every supplier lot and down to every customer in one click, and run a timed mock-recall drill that ends in an auditable report.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Batch Traceability <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Food processing · India and the Philippines</p>
+    <h1>Batch traceability and mock-recall register for small food businesses</h1>
+    <p class="lede">When a supplier lot turns out to be contaminated, the recall depends on two answers: which of your batches it went into, and which customers got them. This register keeps the one-step-back, one-step-forward record, traces any code both ways in one click, and runs a timed mock recall that ends in a report an auditor can read.</p>
+    <div class="who">
+      <span class="pill">Packaged food, dairy, spices, snacks, bakery, catering</span>
+      <span class="pill reg">FSS Act 2006 s. 28 · FSS (Food Recall Procedure) Regs 2017 · RA 10611 · CAC/GL 60-2006</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>You record three things as they happen. <strong>Supplier lots in</strong>: your lot code, the material, the supplier and the supplier's own lot number, the date and the quantity. <strong>Production batches</strong>: the batch code, product, date, quantity made, and every input — a quantity of a supplier lot, or of another batch such as a premix or base, so multi-stage production traces through. <strong>Dispatches out</strong>: the invoice, delivery challan or delivery receipt number, the customer and their contact, and the quantity of each batch on it.</p>
+    <p><strong>Trace any code.</strong> A lot, a batch or a dispatch: up to every supplier lot behind it at any depth, down to every batch it went into and every customer who received any of it, with quantities and contacts. Printable as a recall list.</p>
+    <p><strong>Run a mock recall.</strong> Pick the lot or batch you are pretending is contaminated and start the clock. The scope — every lot and batch downstream, every customer who received any of it, and what should still be in your own store — is traced and <em>frozen</em> at that moment. Enter each quantity as you confirm it; every entry is time-stamped and logged. Close the drill and the report is final: the time it took against your target, and how much of each lot and batch was accounted for, pass or fail.</p>
+
+    <h2>Worked example</h2>
+    <p>The tool ships a small fictional snack unit you can load into an empty register (every name is made up): four supplier lots, a masala premix made from two of them, three finished batches and three dispatches. Trace the chilli lot <code>L-CHILLI-0412</code>:</p>
+    <pre>L-CHILLI-0412  Red chilli powder, 50 kg  (Kaveri Spice Traders, supplier lot RC-2611-07)
+├─ 30 kg → MM-1105  Masala mix (intermediate)
+│          ├─ 25 kg → NM-1106  Khara boondi 200 g  → DC-2201 Lakshmi Stores       500 packs
+│          │                                       → DC-2202 Hotel Annapoorna     400 packs
+│          └─ 12 kg → NM-1108  Khara boondi 200 g  → DC-2202 Hotel Annapoorna     300 packs
+│                                                  → DC-2203 Sharma Distributors  500 packs
+└─ 15 kg → BJ-1110  Chilli bhujia 150 g            → DC-2203 Sharma Distributors  400 packs</pre>
+    <p>One lot reaches four batches — two of them only through the premix, which a paper trail usually loses — three customers and five dispatch lines. A drill on that lot also expects 5 kg of chilli, 3 kg of premix and 300 + 100 + 200 packs to be counted in your own store, so the drill measures the whole lot, not just the part that left the building.</p>
+
+    <h2>Who it's for</h2>
+    <p>Packaged-food, dairy, spice, snack, bakery and catering units in <strong>India</strong> and the <strong>Philippines</strong> — the businesses without a quality department, where the person who signs the delivery challan also runs the line.</p>
+
+    <h2>The rules it implements</h2>
+    <ul>
+      <li><strong>Food Safety and Standards Act, 2006 (India), section 28</strong> — food recall procedures: a food business operator who considers food unsafe must withdraw it and inform the authorities. The downward trace is the recall list.</li>
+      <li><strong>Food Safety and Standards (Food Recall Procedure) Regulations, 2017</strong> — a written recall plan and the distribution records needed to carry it out. The drill rehearses the plan and leaves a dated report.</li>
+      <li><strong>Food Safety and Standards (Licensing and Registration of Food Businesses) Regulations, 2011, Schedule 4</strong> — the hygiene requirements for licensed food businesses, which include traceability and recall. The receiving, production and dispatch records are what this asks for.</li>
+      <li><strong>Food Safety Act of 2013 (Republic Act No. 10611, Philippines)</strong> — traceability and recall responsibilities of food business operators; with the Philippine FDA's current Good Manufacturing Practice rules for food (check the current administrative order).</li>
+      <li><strong>Codex Alimentarius</strong> — <em>Principles for Traceability / Product Tracing</em> (CAC/GL 60-2006), the one-step-back, one-step-forward model; and the <em>General Principles of Food Hygiene</em> (CXC 1-1969) on recall procedures.</li>
+    </ul>
+    <p><strong>No time limit for a drill is fixed by law in this tool.</strong> The 240-minute target, the 100% accounted-for target and the yearly interval are this tool's own starting points, labelled so in the interface and editable. Use your recall plan's figures or your certification scheme's — check current rules.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># get the source
+git clone https://github.com/Sreenivas-Sadhu-Prabhakara/batch-traceability-mock-recall-register
+cd batch-traceability-mock-recall-register
+
+# build it once, then run the binary anywhere
+go build -o batch-traceability-mock-recall-register .
+./batch-traceability-mock-recall-register
+
+# choose a different port or data file
+./batch-traceability-mock-recall-register -addr 127.0.0.1:8137 -data ~/trace.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>. To try it, use <strong>Data &amp; settings → Load the worked example</strong>.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed at start-up and shown in the interface: lots, batches, dispatches, drills and settings. It is written with owner-only permissions and atomically, so an interrupted write cannot corrupt what you had. Back it up by copying that file. The tool makes <strong>no outbound network call of any kind</strong>.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Trace both ways</h3>
+        <p>Any lot, batch or dispatch code, up to every supplier lot and down to every customer, through any number of intermediate batches.</p>
+      </div>
+      <div class="feat">
+        <h3>Timed mock recall</h3>
+        <p>The scope is frozen when the clock starts. Every quantity entered is time-stamped and logged; the closed report cannot change.</p>
+      </div>
+      <div class="feat">
+        <h3>Mass balance</h3>
+        <p>Received or made, used, dispatched, and what should be on hand for every lot and batch. More out than in is flagged.</p>
+      </div>
+      <div class="feat">
+        <h3>A chain that cannot break</h3>
+        <p>Codes unique across the register, no input that is not on it, no batch inside itself, and nothing deleted while something downstream still uses it.</p>
+      </div>
+      <div class="feat">
+        <h3>Date sanity checks</h3>
+        <p>A batch made before its inputs arrived, or dispatched before it was made, is warned about — usually a typo, sometimes the wrong lot written down.</p>
+      </div>
+      <div class="feat">
+        <h3>Drill due date</h3>
+        <p>The next drill falls due at the last closed drill plus your own interval.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p>This is a record-keeping and drill aid, not legal advice. It knows only what you record: a lot not written down at receiving, or a dispatch not entered, is a gap no trace can cross. It notifies no authority, customer or supplier, connects to no government system, and does not convert between units — an input is counted in the unit its lot or batch was recorded in.</p>
+      <p>In a real recall, follow your written recall plan and the instructions of the Food Safety and Standards Authority of India or the Philippine FDA.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
